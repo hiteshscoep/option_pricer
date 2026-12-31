@@ -1,0 +1,80 @@
+@model ResultsViewModel
+@{
+    ViewData["Title"] = "Results";
+    var summary = Model.Summary;
+}
+
+<section class="panel">
+    <div class="heading">
+        <h1>Results</h1>
+        <a class="button secondary" asp-action="Index" asp-all-route-data="Model.Input.ToRouteValues()">← Change parameters</a>
+    </div>
+    <p class="lead">@Model.Description</p>
+
+    <div class="cards">
+        @if (summary.Formula is { } formula)
+        {
+            <article class="card">
+                <h2>@formula.ModelName</h2>
+                <p class="price">@formula.Price.ToString("F4")</p>
+                <p class="explain">@Model.FormulaExplanation</p>
+            </article>
+        }
+        <article class="card">
+            <h2>Binomial tree</h2>
+            <p class="price">@summary.Tree.Price.ToString("F4")</p>
+            <p class="explain">
+                @summary.Tree.Diagnostics.Steps steps.
+                @(summary.Formula is null
+                    ? "The Black-Scholes formula cannot value early exercise, so American options are priced with the tree."
+                    : "The tree approximates the formula and gets closer as steps increase.")
+            </p>
+        </article>
+    </div>
+
+    @if (summary.TreeMinusFormula is { } gap)
+    {
+        <p class="explain">Tree minus formula: <strong>@gap.ToString("+0.000000;-0.000000")</strong></p>
+    }
+</section>
+
+<section class="panel" id="tree-panel" data-input="@Model.InputJson">
+    <h2>Binomial tree</h2>
+    <p class="explain">
+        The tree grows forward one arrow at a time as the stock moves up or down each step. Then option values roll back from expiry to today@(Model.Input.Style == ExerciseStyle.American ? ", and nodes where exercising early beats holding light up" : "").
+        Hover over a node to see its calculation.
+    </p>
+    <div class="controls">
+        <label class="slider">Tree steps <output id="tree-steps-value">5</output>
+            <input type="range" id="tree-steps" min="2" max="@LatticeBuilder.MaxSteps" value="5" />
+        </label>
+        <label class="slider">Animation speed
+            <input type="range" id="speed" min="20" max="400" value="250" />
+        </label>
+        <div class="actions">
+            <button type="button" id="replay">Replay</button>
+            <button type="button" id="show-all" class="secondary">Show all</button>
+        </div>
+    </div>
+    <p class="legend-row">
+        <span class="legend up">Up move</span>
+        <span class="legend down">Down move</span>
+        @if (Model.Input.Style == ExerciseStyle.American)
+        {
+            <span class="legend exercised">Exercised early</span>
+        }
+        <span class="legend terminal">At expiry</span>
+    </p>
+    <p id="tree-status" class="status" aria-live="polite"></p>
+    <p id="tree-error" class="alert" hidden></p>
+    <div class="scroll" id="tree-host"></div>
+</section>
+
+@if (Model.Chart is not null)
+{
+    <partial name="_ConvergenceChart" model="Model.Chart" />
+}
+
+@section Scripts {
+    <script src="~/js/tree.js" asp-append-version="true"></script>
+}

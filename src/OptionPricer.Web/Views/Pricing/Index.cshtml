@@ -1,0 +1,25 @@
+@model OptionInput
+@{
+    ViewData["Title"] = "Parameters";
+}
+
+<section class="panel">
+    <h1>Option parameters</h1>
+    <p class="lead">Enter the option and market details, then price it. European options are priced with the Black-Scholes formula and a binomial tree; American options with the binomial tree.</p>
+
+    <form asp-action="Results" method="get">
+        <div asp-validation-summary="ModelOnly" class="alert-list"></div>
+        <div class="grid">
+            <form-field for="Spot" hint="Current stock price" />
+            <form-field for="Strike" hint="Price you can buy (call) or sell (put) at" />
+            <form-field for="DaysToExpiry" hint="Calendar days until expiry" />
+            <form-field for="VolatilityPercent" hint="Annual volatility, e.g. 20" />
+            <form-field for="RatePercent" hint="Annual risk-free rate" />
+            <form-field for="DividendYieldPercent" hint="0 means no dividends" />
+            <form-field for="Right" />
+            <form-field for="Style" hint="American can be exercised any day" />
+            <form-field for="Steps" hint="More steps: more accurate tree" />
+        </div>
+        <button type="submit">Price option →</button>
+    </form>
+</section>

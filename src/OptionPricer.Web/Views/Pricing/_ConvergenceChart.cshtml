@@ -1,0 +1,30 @@
+@model ConvergenceChart
+
+<section class="panel">
+    <h2>Convergence</h2>
+    <p class="explain">Binomial price as the number of steps grows. The dashed line is the exact formula price the tree converges to.</p>
+    <div class="scroll">
+        <svg class="chart" viewBox="0 0 @Model.Width @Model.Height" role="img" aria-label="Binomial price convergence chart">
+            <line class="axis" x1="@Model.Padding" y1="@(Model.Height - Model.Padding)" x2="@(Model.Width - Model.Padding)" y2="@(Model.Height - Model.Padding)" />
+            <line class="axis" x1="@Model.Padding" y1="@Model.Padding" x2="@Model.Padding" y2="@(Model.Height - Model.Padding)" />
+            <g>
+                <text class="label" x="@Model.Padding" y="@(Model.Height - 20)">@Model.MinSteps steps</text>
+                <text class="label end" x="@(Model.Width - Model.Padding)" y="@(Model.Height - 20)">@Model.MaxSteps steps</text>
+                <text class="label end" x="@(Model.Padding - 6)" y="@Model.Padding">@Model.MaxPrice.ToString("F4")</text>
+                <text class="label end" x="@(Model.Padding - 6)" y="@(Model.Height - Model.Padding)">@Model.MinPrice.ToString("F4")</text>
+            </g>
+            @if (Model.ReferenceY is { } referenceY)
+            {
+                <g>
+                    <line class="reference" x1="@Model.Padding" y1="@referenceY.ToString("F1")" x2="@(Model.Width - Model.Padding)" y2="@referenceY.ToString("F1")" />
+                    <text class="label end" x="@(Model.Width - Model.Padding)" y="@((referenceY - 6).ToString("F1"))">Formula @Model.ReferencePrice!.Value.ToString("F4")</text>
+                </g>
+            }
+            <polyline class="series" points="@Model.Polyline" />
+            @foreach (var point in Model.Points)
+            {
+                <circle class="marker" cx="@point.X.ToString("F1")" cy="@point.Y.ToString("F1")" r="3"><title>@point.Tooltip</title></circle>
+            }
+        </svg>
+    </div>
+</section>

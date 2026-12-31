@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1802C529-7ABE-43CE-9B1E-15E4B4F8C23F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OptionPricer.Domain", "src\OptionPricer.Domain\OptionPricer.Domain.csproj", "{444CDE64-D68E-41C1-8C1C-870C10A66FAE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OptionPricer.Pricing", "src\OptionPricer.Pricing\OptionPricer.Pricing.csproj", "{09579327-F907-4B11-9957-16BC2BC9E16D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OptionPricer.Web", "src\OptionPricer.Web\OptionPricer.Web.csproj", "{394F3F2A-3675-4E5C-8718-E3264B95AEA5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{BB79AE03-870A-4BB9-B6AE-80C373EF23EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OptionPricer.Pricing.Tests", "tests\OptionPricer.Pricing.Tests\OptionPricer.Pricing.Tests.csproj", "{23CC4D66-0D1D-4D62-BF62-15B8B4BAE49A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OptionPricer.Web.Tests", "tests\OptionPricer.Web.Tests\OptionPricer.Web.Tests.csproj", "{72E1EEDD-7664-45E1-AF84-33F598AEA690}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{444CDE64-D68E-41C1-8C1C-870C10A66FAE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{444CDE64-D68E-41C1-8C1C-870C10A66FAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{444CDE64-D68E-41C1-8C1C-870C10A66FAE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{444CDE64-D68E-41C1-8C1C-870C10A66FAE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{09579327-F907-4B11-9957-16BC2BC9E16D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{09579327-F907-4B11-9957-16BC2BC9E16D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{09579327-F907-4B11-9957-16BC2BC9E16D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{09579327-F907-4B11-9957-16BC2BC9E16D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{394F3F2A-3675-4E5C-8718-E3264B95AEA5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{394F3F2A-3675-4E5C-8718-E3264B95AEA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{394F3F2A-3675-4E5C-8718-E3264B95AEA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{394F3F2A-3675-4E5C-8718-E3264B95AEA5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{23CC4D66-0D1D-4D62-BF62-15B8B4BAE49A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{23CC4D66-0D1D-4D62-BF62-15B8B4BAE49A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{23CC4D66-0D1D-4D62-BF62-15B8B4BAE49A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{23CC4D66-0D1D-4D62-BF62-15B8B4BAE49A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{72E1EEDD-7664-45E1-AF84-33F598AEA690}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72E1EEDD-7664-45E1-AF84-33F598AEA690}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72E1EEDD-7664-45E1-AF84-33F598AEA690}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72E1EEDD-7664-45E1-AF84-33F598AEA690}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{444CDE64-D68E-41C1-8C1C-870C10A66FAE} = {1802C529-7ABE-43CE-9B1E-15E4B4F8C23F}
+		{09579327-F907-4B11-9957-16BC2BC9E16D} = {1802C529-7ABE-43CE-9B1E-15E4B4F8C23F}
+		{394F3F2A-3675-4E5C-8718-E3264B95AEA5} = {1802C529-7ABE-43CE-9B1E-15E4B4F8C23F}
+		{23CC4D66-0D1D-4D62-BF62-15B8B4BAE49A} = {BB79AE03-870A-4BB9-B6AE-80C373EF23EE}
+		{72E1EEDD-7664-45E1-AF84-33F598AEA690} = {BB79AE03-870A-4BB9-B6AE-80C373EF23EE}
+	EndGlobalSection
+EndGlobal
